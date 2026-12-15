@@ -1,4 +1,4 @@
-﻿import os
+import os
 import re
 import shutil
 import tempfile
@@ -80,7 +80,7 @@ def youtube_options():
     return {
         "extractor_args": {
             "youtube": {
-                "player_client": ["web", "mweb", "tv"]
+                "player_client": ["mweb", "tv", "web_safari"]
             }
         }
     }
