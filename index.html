@@ -136,7 +136,7 @@
         </p>
 
         <div class="hero-actions">
-            <a href="https://github.com/DenxsTr/WOLDOWN-Website/releases/download/v1.0.0/WOLDOWN-Setup.exe" class="primary-button" target="_blank" rel="noopener noreferrer">
+            <a href="#web-downloader" class="primary-button" target="_blank" rel="noopener noreferrer">
                 <span>↓</span><span data-i18n="heroButton">Download WOLDOWN</span>
             </a>
             <a href="#features" class="secondary-button"><span data-i18n="explore">Explore</span> ↘</a>
@@ -180,6 +180,59 @@
     <div>DOWNLOAD <span>✳</span> CONVERT <span>✳</span> ORGANIZE <span>✳</span> ENJOY <span>✳</span> DOWNLOAD <span>✳</span> CONVERT <span>✳</span> ORGANIZE <span>✳</span></div>
 </div>
 
+<section class="web-downloader section" id="web-downloader">
+    <div class="section-heading">
+        <div class="eyebrow"><span class="live-dot"></span><span data-i18n="webEyebrow">WOLDOWN WEB DOWNLOADER</span></div>
+        <h2 data-i18n="webTitle">Your media.<br><span>One click away.</span></h2>
+        <p data-i18n="webDescription">Paste a media link, choose your format and download.</p>
+    </div>
+
+    <div class="downloader-panel">
+        <label class="downloader-label" for="mediaUrl" data-i18n="urlLabel">MEDIA URL</label>
+
+        <div class="downloader-url-row">
+            <input id="mediaUrl" type="url" placeholder="Paste your video or audio URL here..." autocomplete="url">
+            <button id="analyzeButton" class="primary-button" type="button" data-i18n="analyzeButton">Analyze</button>
+        </div>
+
+        <div id="mediaPreview" class="media-preview" hidden>
+            <img id="mediaThumbnail" alt="Media thumbnail">
+            <div class="media-info">
+                <strong id="mediaTitle"></strong>
+                <span id="mediaDuration"></span>
+            </div>
+        </div>
+
+        <div class="downloader-options">
+            <div class="downloader-option">
+                <label for="mediaFormat" data-i18n="formatLabel">FORMAT</label>
+                <select id="mediaFormat">
+                    <optgroup label="Audio">
+                        <option value="mp3">MP3</option>
+                        <option value="wav">WAV</option>
+                        <option value="flac">FLAC</option>
+                        <option value="m4a">M4A</option>
+                        <option value="opus">OPUS</option>
+                        <option value="ogg">OGG</option>
+                    </optgroup>
+                    <optgroup label="Video">
+                        <option value="mp4">MP4</option>
+                        <option value="webm">WEBM</option>
+                        <option value="mkv">MKV</option>
+                    </optgroup>
+                </select>
+            </div>
+        </div>
+
+        <button id="downloadMediaButton" class="primary-button downloader-submit" type="button" disabled>
+            <span>↓</span><span data-i18n="startDownload">Start Download</span>
+        </button>
+
+        <div id="downloadStatus" class="download-status-message" role="status" aria-live="polite" data-i18n="pasteFirst">
+            Paste a link to get started.
+        </div>
+    </div>
+</section>
 <section class="features section" id="features">
     <div class="section-heading">
         <div class="eyebrow" data-i18n="featuresEyebrow">BUILT FOR SIMPLICITY</div>
@@ -262,12 +315,12 @@
     <div class="download-content">
         <div class="eyebrow"><span class="live-dot"></span><span data-i18n="downloadEyebrow">READY WHEN YOU ARE</span></div>
         <h2 data-i18n="downloadTitle">Ready to<br><span>download?</span></h2>
-        <p data-i18n="downloadDescription">Get WOLDOWN on your computer and start using it.</p>
+        <p data-i18n="downloadDescription">Use WOLDOWN directly in your browser. No installation required.</p>
 
-        <a href="https://github.com/DenxsTr/WOLDOWN-Website/releases/download/v1.0.0/WOLDOWN-Setup.exe" class="primary-button download-button" target="_blank" rel="noopener noreferrer">
-            <span>↓</span><span data-i18n="downloadButton">Download for Windows</span>
+        <a href="#web-downloader" class="primary-button download-button" target="_blank" rel="noopener noreferrer">
+            <span>↓</span><span data-i18n="downloadButton">Open Web Downloader</span>
         </a>
-        <small class="download-status">Windows Installer · WOLDOWN Setup</small>
+        <small class="download-status">Free · No installation required</small>
     </div>
 
     <div class="download-logo">
@@ -351,6 +404,7 @@
 
 </body>
 </html>
+
 
 
 

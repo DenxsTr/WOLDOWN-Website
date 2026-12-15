@@ -1,5 +1,22 @@
 ﻿const translations = {
     en: {
+        webEyebrow:"WOLDOWN WEB DOWNLOADER",
+        webTitle:'Your media.<br><span>One click away.</span>',
+        webDescription:"Paste a media link, choose your format and download.",
+        urlLabel:"MEDIA URL",
+        analyzeButton:"Analyze",
+        formatLabel:"FORMAT",
+        startDownload:"Start Download",
+        pasteFirst:"Paste a link to get started.",
+        analyzing:"Analyzing your link...",
+        analyzed:"Link analyzed. Choose your format and download.",
+        downloading:"Preparing your download. Please wait...",
+        downloadReady:"Your download is ready.",
+        invalidUrl:"Please enter a valid URL.",
+        analyzeError:"Could not analyze this link.",
+        downloadError:"Download failed. Please try again.",
+        downloadDescription:"Use WOLDOWN directly in your browser. No installation required.",
+        downloadButton:"Open Web Downloader",
         navFeatures:"Features",
         navHow:"How it works",
         contact:"Contact",
@@ -35,6 +52,23 @@
         footerTagline:"Download Without Limits."
     },
     tr: {
+        webEyebrow:"WOLDOWN WEB İNDİRİCİ",
+        webTitle:'Medyan.<br><span>Tek tık uzağında.</span>',
+        webDescription:"Medya bağlantını yapıştır, formatını seç ve indir.",
+        urlLabel:"MEDYA BAĞLANTISI",
+        analyzeButton:"Analiz Et",
+        formatLabel:"FORMAT",
+        startDownload:"İndirmeyi Başlat",
+        pasteFirst:"Başlamak için bir bağlantı yapıştır.",
+        analyzing:"Bağlantı analiz ediliyor...",
+        analyzed:"Bağlantı analiz edildi. Formatını seçip indirebilirsin.",
+        downloading:"İndirme hazırlanıyor. Lütfen bekle...",
+        downloadReady:"İndirmen hazır.",
+        invalidUrl:"Lütfen geçerli bir bağlantı gir.",
+        analyzeError:"Bu bağlantı analiz edilemedi.",
+        downloadError:"İndirme başarısız. Tekrar dene.",
+        downloadDescription:"WOLDOWN'u doğrudan tarayıcında kullan. Kurulum gerekmez.",
+        downloadButton:"Web İndiriciyi Aç",
         navFeatures:"Özellikler",
         navHow:"Nasıl çalışır?",
         contact:"İletişim",
@@ -164,6 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
     resize();
     requestAnimationFrame(animate);
 })();
+
 
 
 
