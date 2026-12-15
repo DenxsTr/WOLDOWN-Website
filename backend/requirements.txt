@@ -2,3 +2,4 @@
 uvicorn[standard]
 yt-dlp[default]
 python-multipart
+bgutil-ytdlp-pot-provider==2.0.2
