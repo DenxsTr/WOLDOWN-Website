@@ -1,4 +1,5 @@
-﻿import os
+﻿```python
+import os
 import re
 import shutil
 import tempfile
@@ -39,13 +40,16 @@ app.add_middleware(
 
 semaphore = asyncio.Semaphore(1)
 
+
 class AnalyzeRequest(BaseModel):
     url: HttpUrl
+
 
 class DownloadRequest(BaseModel):
     url: HttpUrl
     format: str
     quality: Optional[str] = "best"
+
 
 def validate_url(url: str):
     parsed = urlparse(url)
@@ -67,9 +71,21 @@ def validate_url(url: str):
     except Exception:
         raise HTTPException(400, "Could not verify the URL.")
 
+
 def clean_filename(name):
     name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", name)
     return name[:120] or "WOLDOWN_Download"
+
+
+def youtube_options():
+    return {
+        "extractor_args": {
+            "youtube": {
+                "player_client": ["web", "mweb", "tv"]
+            }
+        }
+    }
+
 
 def extract_info(url):
     options = {
@@ -78,9 +94,12 @@ def extract_info(url):
         "skip_download": True,
         "noplaylist": True,
         "socket_timeout": 20,
+        **youtube_options()
     }
+
     with yt_dlp.YoutubeDL(options) as ydl:
         return ydl.extract_info(url, download=False)
+
 
 @app.get("/")
 def home():
@@ -90,9 +109,11 @@ def home():
         "version": "1.0.0"
     }
 
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
 
 @app.post("/analyze")
 async def analyze(data: AnalyzeRequest):
@@ -115,20 +136,31 @@ async def analyze(data: AnalyzeRequest):
                 "thumbnail": info.get("thumbnail"),
                 "duration": duration,
                 "uploader": info.get("uploader"),
-                "formats": ["mp3", "wav", "flac", "m4a", "opus", "ogg", "mp4", "webm", "mkv"]
+                "formats": [
+                    "mp3", "wav", "flac", "m4a", "opus",
+                    "ogg", "mp4", "webm", "mkv"
+                ]
             }
 
         except HTTPException:
             raise
         except Exception as error:
-            raise HTTPException(400, f"Could not analyze media: {str(error)[:250]}")
+            raise HTTPException(
+                400,
+                f"Could not analyze media: {str(error)[:250]}"
+            )
+
 
 @app.post("/download")
 async def download(data: DownloadRequest):
     url = str(data.url)
     validate_url(url)
 
-    allowed = ["mp3", "wav", "flac", "m4a", "opus", "ogg", "mp4", "webm", "mkv"]
+    allowed = [
+        "mp3", "wav", "flac", "m4a", "opus",
+        "ogg", "mp4", "webm", "mkv"
+    ]
+
     fmt = data.format.lower()
 
     if fmt not in allowed:
@@ -144,8 +176,8 @@ async def download(data: DownloadRequest):
                 "no_warnings": True,
                 "noplaylist": True,
                 "socket_timeout": 30,
+                **youtube_options(),
                 "max_filesize": 500 * 1024 * 1024,
-                "max_duration": 7200,
                 "restrictfilenames": True,
             }
 
@@ -166,32 +198,4 @@ async def download(data: DownloadRequest):
                     "preferredquality": "192"
                 }]
             else:
-                options["format"] = "bestvideo+bestaudio/best"
-                options["merge_output_format"] = fmt
-
-            def run_download():
-                with yt_dlp.YoutubeDL(options) as ydl:
-                    ydl.download([url])
-
-            await asyncio.to_thread(run_download)
-
-            files = [
-                p for p in Path(temp_dir).iterdir()
-                if p.is_file() and p.stat().st_size > 0
-            ]
-
-            if not files:
-                raise RuntimeError("The downloaded file could not be found.")
-
-            result = max(files, key=lambda p: p.stat().st_size)
-
-            return FileResponse(
-                path=str(result),
-                filename=clean_filename(result.name),
-                media_type="application/octet-stream",
-                background=BackgroundTask(shutil.rmtree, temp_dir, True)
-            )
-
-        except Exception as error:
-            shutil.rmtree(temp_dir, ignore_errors=True)
-            raise HTTPException(400, f"Download failed: {str(error)[:300]}")
+                options
