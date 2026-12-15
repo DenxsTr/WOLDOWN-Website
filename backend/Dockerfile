@@ -5,6 +5,7 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
     curl \
+    unzip \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
@@ -21,3 +22,4 @@ COPY main.py .
 ENV PYTHONUNBUFFERED=1
 
 CMD uvicorn main:app --host 0.0.0.0 --port ${PORT:-10000}
+
